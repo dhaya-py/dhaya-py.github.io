@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Professional Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7e22ce;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            color: var(--dark);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 100px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6e6ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .image-placeholder {
+            width: 350px;
+            height: 350px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        /* About Section */
+        
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-description {
+            color: var(--gray);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            height: 200px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .project-tag {
+            background: #f1f5f9;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-description {
+            margin-bottom: 20px;
+            color: #cbd5e1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link {
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+		
+		/* Polished Contact Section */
+		.contact-polished {
+		  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+		}
+
+		.contact-subtitle {
+		  max-width: 720px;
+		  margin: 0 auto 60px;
+		  text-align: center;
+		  color: #475569;
+		  font-size: 1.1rem;
+		}
+
+		.contact-grid {
+		  display: grid;
+		  grid-template-columns: repeat(4, 1fr); /* 👈 exactly 4 in one row */
+		  gap: 30px;
+		  max-width: 1100px;                     /* 👈 aligns with projects */
+		  margin: 0 auto 60px;
+		}
+
+
+		.contact-box {
+		  background: white;
+		  border-radius: 16px;
+		  padding: 40px 30px;
+		  text-align: center;
+		  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+		  transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		.contact-box:hover {
+		  transform: translateY(-10px);
+		  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+		}
+
+		.contact-box-icon {
+		  width: 72px;
+		  height: 72px;
+		  margin: 0 auto 20px;
+		  border-radius: 50%;
+		  background: var(--primary);
+		  color: white;
+		  display: flex;
+		  align-items: center;
+		  justify-content: center;
+		  font-size: 1.8rem;
+		}
+
+		.contact-box h3 {
+		  margin-bottom: 10px;
+		  font-size: 1.3rem;
+		}
+
+		.contact-main {
+		  font-weight: 500;
+		  margin-bottom: 6px;
+		}
+
+		.contact-hint {
+		  font-size: 0.9rem;
+		  color: #64748b;
+		}
+
+		.contact-actions {
+		  display: flex;
+		  justify-content: center;
+		  gap: 20px;
+		}
+
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .about-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: block;
+                z-index: 1001;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .image-placeholder {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+		
+		@media (max-width: 992px) {
+		  .contact-grid {
+			grid-template-columns: repeat(2, 1fr);
+		  }
+		}
+
+		@media (max-width: 576px) {
+		  .contact-grid {
+			grid-template-columns: 1fr;
+		  }
+		}
+
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Dhaya<span>Py</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title fade-in">
+				  Hi, I'm <span style="color: var(--primary);">Dhayanidhi</span>
+				</h1>
+
+				<h2 class="hero-subtitle fade-in delay-1">
+				  Backend Software Engineer
+				</h2>
+
+				<p class="hero-description fade-in delay-2">
+				  I build and deploy production-grade backend systems.  
+				  From API design and database modeling to Linux deployment, cloud storage,
+				  and real-world integrations — I own features end-to-end.
+				</p>
+
+				<div class="hero-btns fade-in delay-3">
+				  <a href="#projects" class="btn">View Real Projects</a>
+				  <a href="#contact" class="btn btn-outline">Hire / Contact Me</a>
+				</div>
+
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder">
+                    <i class="fas fa-user-circle" style="font-size: 120px;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-image">
+                    
+                </div>
+                <div class="about-content">
+                    <h3>Backend Engineer with Real Production Experience</h3>
+
+					<p>
+					I’m a backend-focused software engineer working primarily with
+					<b>Python, FastAPI, PostgreSQL, and SQLAlchemy</b>.  
+					I don’t just write APIs — I design systems that run in production.
+					</p>
+
+					<p>
+					Since joining my current company, I’ve worked on multiple live products
+					including booking systems, CRM integrations, call-recording platforms,
+					AI-assisted workflows, and e-commerce backends.
+					</p>
+
+					<p>
+					My responsibilities regularly include database design, writing and
+					optimizing SQL queries, integrating third-party services, deploying
+					applications on Linux servers, configuring Nginx, Cloudflare, SSL,
+					cron jobs, and managing AWS S3 storage.
+					</p>
+
+					<p>
+					I’m comfortable taking a feature from requirement → implementation →
+					deployment → production debugging — without hand-holding.
+					</p>
+
+					<a href="#" class="btn" style="margin-top: 20px;">
+					  Download Resume
+					</a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Skills Section -->
+	<section id="skills" class="section" style="background: #f8fafc;">
+	  <div class="container">
+		<h2 class="section-title">Core Skills</h2>
+
+		<div class="skills-container">
+
+		  <div class="skill-card fade-in">
+			<div class="skill-icon">
+			  <i class="fas fa-server"></i>
+			</div>
+			<h3 class="skill-title">Backend Engineering</h3>
+			<p class="skill-description">
+			  Python, FastAPI, Flask, REST API design, request validation,
+			  authentication, pagination, middleware, background tasks.
+			</p>
+		  </div>
+
+		  <div class="skill-card fade-in delay-1">
+			<div class="skill-icon">
+			  <i class="fas fa-database"></i>
+			</div>
+			<h3 class="skill-title">Databases & SQL</h3>
+			<p class="skill-description">
+			  PostgreSQL, SQLAlchemy ORM, schema design, joins, indexing,
+			  bulk inserts, migrations, production data handling.
+			</p>
+		  </div>
+
+		  <div class="skill-card fade-in delay-2">
+			<div class="skill-icon">
+			  <i class="fas fa-cloud"></i>
+			</div>
+			<h3 class="skill-title">Cloud & Deployment</h3>
+			<p class="skill-description">
+			  Linux servers, Nginx, systemd services, cron jobs,
+			  Cloudflare DNS & tunnels, SSL, cPanel hosting.
+			</p>
+		  </div>
+
+		  <div class="skill-card fade-in delay-3">
+			<div class="skill-icon">
+			  <i class="fas fa-folder-open"></i>
+			</div>
+			<h3 class="skill-title">AWS S3 & Storage</h3>
+			<p class="skill-description">
+			  File uploads & downloads, pre-signed URLs, object key management,
+			  automation scripts, large-scale recording storage.
+			</p>
+		  </div>
+
+		  <div class="skill-card fade-in">
+			<div class="skill-icon">
+			  <i class="fas fa-cogs"></i>
+			</div>
+			<h3 class="skill-title">Odoo Development</h3>
+			<p class="skill-description">
+			  Custom modules, product variants, e-commerce migration,
+			  customer portals, email workflows, database recovery.
+			</p>
+		  </div>
+
+		  <div class="skill-card fade-in delay-1">
+			<div class="skill-icon">
+			  <i class="fas fa-code-branch"></i>
+			</div>
+			<h3 class="skill-title">Engineering Practices</h3>
+			<p class="skill-description">
+			  Git workflows, conflict resolution, Postman testing,
+			  production debugging, environment-based configuration.
+			</p>
+		  </div>
+
+		</div>
+	  </div>
+	</section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <i class="fas fa-layer-group" style="font-size:60px;"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Booking & CRM Backend System</h3>
+						<p class="project-description">
+						Designed and deployed FastAPI services handling bookings,
+						customers, invoices, SMS workflows, and authentication.
+						Integrated PostgreSQL and deployed on Linux with Nginx and Cloudflare.
+						</p>
+
+						<div class="project-tags">
+						  <span class="project-tag">FastAPI</span>
+						  <span class="project-tag">PostgreSQL</span>
+						  <span class="project-tag">SQLAlchemy</span>
+						  <span class="project-tag">Linux</span>
+						</div>
+
+                        <a href="#" class="btn btn-outline">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card fade-in delay-1">
+                    <div class="project-image">
+                        <i class="fas fa-microphone-alt" style="font-size:60px;"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Call Recording Storage & Retrieval System</h3>
+						<p class="project-description">
+						Built a backend pipeline to download call metadata,
+						upload recordings to AWS S3, store object keys,
+						and generate secure pre-signed URLs for playback and downloads.
+						</p>
+
+						<div class="project-tags">
+						  <span class="project-tag">AWS S3</span>
+						  <span class="project-tag">FastAPI</span>
+						  <span class="project-tag">PostgreSQL</span>
+						  <span class="project-tag">Automation</span>
+						</div>
+                        <a href="#" class="btn btn-outline">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card fade-in delay-2">
+                    <div class="project-image">
+                        <i class="fas fa-building" style="font-size:60px;"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Odoo E-commerce & Business Platform</h3>
+						<p class="project-description">
+						Migrated a full website to Odoo Community,
+						created custom modules, product catalogs,
+						customer portals, loyalty systems, and email workflows.
+						</p>
+
+						<div class="project-tags">
+						  <span class="project-tag">Odoo</span>
+						  <span class="project-tag">Python</span>
+						  <span class="project-tag">E-commerce</span>
+						</div>
+
+                        <a href="#" class="btn btn-outline">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+	<!-- Contact Section -->
+	<section id="contact" class="section contact-polished">
+	  <div class="container">
+
+		<h2 class="section-title">Let’s Work Together</h2>
+
+		<p class="contact-subtitle">
+		  I’m open to backend engineering roles, internships, and product teams.
+		  If you need someone who can build, deploy, and own backend systems —
+		  let’s connect.
+		</p>
+
+		<div class="contact-grid">
+
+		  <div class="contact-box">
+			<div class="contact-box-icon">
+			  <i class="fas fa-envelope"></i>
+			</div>
+			<h3>Email</h3>
+			<p class="contact-main">dhaya251@gmail.com</p>
+			<span class="contact-hint">Best for formal communication</span>
+		  </div>
+
+		  <div class="contact-box">
+			<div class="contact-box-icon">
+			  <i class="fab fa-linkedin-in"></i>
+			</div>
+			<h3>LinkedIn</h3>
+			<p class="contact-main">linkedin.com/in/dhaya251</p>
+			<span class="contact-hint">Preferred by recruiters</span>
+		  </div>
+		  
+		  <div class="contact-box">
+			  <div class="contact-box-icon">
+				<i class="fab fa-github"></i>
+			  </div>
+			  <h3>GitHub</h3>
+			  <p class="contact-main">github.com/dhaya-py</p>
+			  <span class="contact-hint">Code, projects & real implementations</span>
+			</div>
+
+
+		  <div class="contact-box">
+			<div class="contact-box-icon">
+			  <i class="fas fa-map-marker-alt"></i>
+			</div>
+			<h3>Location</h3>
+			<p class="contact-main">India</p>
+			<span class="contact-hint">Open to remote & relocation</span>
+		  </div>
+
+		</div>
+
+		<div class="contact-actions">
+		  <a href="https://linkedin.com/in/dhaya251" class="btn">
+			Connect on LinkedIn
+		  </a>
+		  
+		  <a href="https://github.com/dhaya-py" class="btn btn-outline">
+			View GitHub
+		  </a>
+		  
+		  <a href="mailto:dhaya251@gmail.com" class="btn btn-outline">
+			Send Email
+		  </a>
+		</div>
+
+	  </div>
+	</section>
+
+
+
+
+<!-- Footer -->
+	<footer>
+	  <div class="container">
+
+		<div class="footer-container">
+
+		  <div class="footer-about">
+			<div class="footer-logo">Dhaya<span>Py</span></div>
+			<p class="footer-description">
+			  Backend engineer focused on building reliable,
+			  scalable, production-ready systems using Python and FastAPI.
+			</p>
+
+			<div class="social-links">
+			  <a href="https://linkedin.com/in/dhaya251" class="social-link">
+				<i class="fab fa-linkedin-in"></i>
+			  </a>
+			  <a href="https://github.com/dhaya-py" class="social-link">
+				<i class="fab fa-github"></i>
+			  </a>
+			</div>
+		  </div>
+
+		  <div class="footer-links">
+			<h3 class="footer-heading">Navigation</h3>
+			<ul class="footer-links">
+			  <li><a href="#home" class="footer-link">Home</a></li>
+			  <li><a href="#about" class="footer-link">About</a></li>
+			  <li><a href="#skills" class="footer-link">Skills</a></li>
+			  <li><a href="#projects" class="footer-link">Projects</a></li>
+			  <li><a href="#contact" class="footer-link">Contact</a></li>
+			</ul>
+		  </div>
+
+		  <div class="footer-links">
+			<h3 class="footer-heading">Focus Areas</h3>
+			<ul class="footer-links">
+			  <li class="footer-link">Backend Engineering</li>
+			  <li class="footer-link">API Development</li>
+			  <li class="footer-link">Database Design</li>
+			  <li class="footer-link">Production Deployment</li>
+			</ul>
+		  </div>
+
+		</div>
+
+		<div class="copyright">
+		  <p>&copy; 2025 Dhayanidhi. All rights reserved.</p>
+		</div>
+
+	  </div>
+	</footer>
+
+    <script>
+        // Navigation
+        const header = document.getElementById('header');
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinkItems = document.querySelectorAll('.nav-link');
+
+        // Scroll event for header
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Update active nav link
+            const sections = document.querySelectorAll('section');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop - 200) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinkItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').substring(1) === currentSection) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Hamburger menu toggle
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a nav link
+        navLinkItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Here you would normally send the form data to a server
+                // For this example, we'll just show an alert
+                alert('Thank you for your message! I will get back to you soon.');
+                contactForm.reset();
+            });
+        }
+
+        // Intersection Observer for fade-in animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            fadeObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
